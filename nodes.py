@@ -36,8 +36,7 @@ import importlib.util
 # ---------------------------------------------------------------------------
 _ORCH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                      "..", "BSAI-ComfyUI-Orchestrator")
-if not os.path.isdir(_ORCH):
-    _ORCH = r"G:\BSAI-ComfyUI-intel-XPU-GPU-NPU-aki\ComfyUI\custom_nodes\BSAI-ComfyUI-Orchestrator"
+# 同级 Orchestrator 不存在时保持相对占位，下方 isdir 判断会跳过；导入失败即容错置 None
 if os.path.isdir(_ORCH) and _ORCH not in sys.path:
     sys.path.insert(0, _ORCH)
 try:
